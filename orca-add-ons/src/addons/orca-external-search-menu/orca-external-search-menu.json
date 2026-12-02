@@ -1,0 +1,26 @@
+{
+  "showButtonLabel": false,
+  "targets": [
+    {
+      "type": "keyword",
+      "label": "Google Scholar",
+      "baseUrl": "https://scholar.google.com/scholar?q=",
+      "icon": "gscholar"
+    },
+    {
+      "type": "hathitrust",
+      "label": "HathiTrust",
+      "fullTextOnly": true
+    },
+    {
+      "type": "internetArchive",
+      "label": "Internet Archive",
+      "publicDomainOnly": true
+    },
+    {
+      "type": "worldcat",
+      "label": "WorldCat",
+      "baseUrl": "https://search.worldcat.org/search?q="
+    }
+  ]
+}

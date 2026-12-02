@@ -15,6 +15,11 @@
       "remoteName": "orcaExternalSearch",
       "exposedModule": "./orca-external-search"
     },
+    "orca-external-search-menu": {
+      "buildName": "orca-external-search-menu",
+      "remoteName": "orcaExternalSearchMenu",
+      "exposedModule": "./orca-external-search-menu"
+    },
     "orca-hathi-trust": {
       "buildName": "orca-hathi-trust",
       "remoteName": "orcaHathiTrust",
