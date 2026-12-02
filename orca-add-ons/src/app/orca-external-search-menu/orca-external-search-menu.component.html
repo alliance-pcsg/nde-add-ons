@@ -1,0 +1,31 @@
+@if (links().length > 0) {
+  <div class="external-search-wrapper">
+    <button
+      mat-stroked-button
+      type="button"
+      class="external-search-trigger quick-filter-btn margin-bottom-small margin-top-small"
+      [matMenuTriggerFor]="externalSearchMenu"
+      [matTooltip]="tooltip"
+      matTooltipShowDelay="500"
+      [attr.aria-label]="buttonLabel"
+    >
+      <svg class="trigger-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"
+        aria-hidden="true" focusable="false">
+        <path [attr.d]="triggerIconPath"></path>
+      </svg>
+      <span class="trigger-text" [class.visually-hidden]="!showButtonLabel">{{ buttonLabel }}</span>
+    </button>
+  </div>
+
+  <mat-menu #externalSearchMenu="matMenu" class="external-search-dropdown">
+    @for (link of links(); track link.url) {
+      <a mat-menu-item class="external-option" [href]="link.url" target="_blank" rel="noopener noreferrer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path [attr.d]="link.iconPath"></path>
+        </svg>
+        <span>{{ t(link.translationKey, link.label) }}</span>
+        <span class="visually-hidden">{{ opensInNewTab }}</span>
+      </a>
+    }
+  </mat-menu>
+}
