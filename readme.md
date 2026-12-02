@@ -6,7 +6,6 @@ This repository hosts multiple add-ons that share the same `customModule-main` b
 
 - [`orca-display-mmsid`](./orca-add-ons/src/addons/orca-display-mmsid/README.md)
 - [`orca-enlarge-cover`](./orca-add-ons/src/addons/orca-enlarge-cover/README.md)
-- [`orca-external-search`](./orca-add-ons/src/addons/orca-external-search/README.md)
 - [`orca-external-search-menu`](./orca-add-ons/src/addons/orca-external-search-menu/README.md)
 - [`orca-external-search`](./orca-add-ons/src/addons/orca-external-search/README.md) - currently causes scrolling issues in search results
 - [`orca-hathi-trust`](./orca-add-ons/src/addons/orca-hathi-trust/README.md)
