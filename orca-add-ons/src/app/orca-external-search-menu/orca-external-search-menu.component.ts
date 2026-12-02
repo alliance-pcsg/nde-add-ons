@@ -23,6 +23,7 @@ import type {
   ExternalSearchTarget,
   ExternalSearchTargetType,
 } from './external-search-menu.types';
+import { normalizeExternalSearchMenuConfig } from './external-search-menu-config.util';
 import { FALLBACK_ICON_PATH, ICONS, TRIGGER_ICON_PATH } from './icons';
 import { readPrimoSearch } from './primo-query.util';
 import { buildTargetUrl } from './url-builders';
@@ -76,11 +77,10 @@ export class OrcaExternalSearchMenuComponent implements OnInit {
   constructor(
     @Inject('MODULE_PARAMETERS') moduleParameters: ExternalSearchMenuModuleParameters | null,
   ) {
-    const params = moduleParameters ?? {};
-    this.targets = Array.isArray(params.targets) && params.targets.length > 0
-      ? params.targets
-      : DEFAULT_TARGETS;
-    this.showButtonLabel = params.showButtonLabel ?? false;
+    // Primo can pass config values as strings or stringified Java collections; normalize first.
+    const config = normalizeExternalSearchMenuConfig(moduleParameters);
+    this.targets = config.targets ?? DEFAULT_TARGETS;
+    this.showButtonLabel = config.showButtonLabel ?? false;
   }
 
   ngOnInit(): void {
