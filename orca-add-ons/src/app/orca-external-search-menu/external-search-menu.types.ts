@@ -1,26 +1,14 @@
-/**
- * The URL builder used for a target. Each type knows how to translate
- * Primo's query segments into that platform's search syntax.
- */
+/** The URL builder used for a target. */
 export type ExternalSearchTargetType =
-  | 'ebsco' //           EBSCOhost (bquery syntax, e.g. ATLA)
-  | 'keyword' //         Any site taking a plain boolean keyword string (Google Scholar, YodAlpha, ...)
-  | 'hathitrust' //      HathiTrust full-text catalog (advanced search)
-  | 'bibliocommons' //   BiblioCommons public library catalogs
-  | 'primo' //           Another Primo NDE instance (passes the query through unchanged)
-  | 'vufind' //          VuFind catalogs
-  | 'internetArchive' // Internet Archive texts
-  | 'worldcat'; //       WorldCat Discovery / WorldCat.org
+  | 'googleScholar' // Google Scholar (plain boolean keyword string)
+  | 'worldcat'; //     WorldCat Discovery / WorldCat.org
 
 /** One entry in the External Search menu, as supplied in the add-on's JSON config. */
 export interface ExternalSearchTarget {
   type: ExternalSearchTargetType;
   /** Text shown in the menu. */
   label: string;
-  /**
-   * Base URL. Required for `ebsco`, `keyword`, `bibliocommons`, `primo` and `vufind`.
-   * Optional for `hathitrust`, `internetArchive` and `worldcat`, which have defaults.
-   */
+  /** Base URL the search terms are appended to. Both types have a default. */
   baseUrl?: string;
   /** Name of a built-in icon (see icons.ts). Defaults to the icon for the target type. */
   icon?: string;
@@ -30,14 +18,8 @@ export interface ExternalSearchTarget {
   translationKey?: string;
   /** Hide this link for natural-language / Research Assistant searches. */
   hideOnNaturalLanguageSearch?: boolean;
-  /** hathitrust: limit results to full-text items (default true). */
-  fullTextOnly?: boolean;
-  /** internetArchive: limit to works published more than 96 years ago (default true). */
-  publicDomainOnly?: boolean;
   /** worldcat: maximum number of words sent to WorldCat (default 40). */
   maxWords?: number;
-  /** bibliocommons: maximum URL length before later segments are dropped (default 900). */
-  maxUrlLength?: number;
 }
 
 export interface ExternalSearchMenuModuleParameters {
