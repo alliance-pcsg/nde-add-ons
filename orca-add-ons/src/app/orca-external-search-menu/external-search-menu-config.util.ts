@@ -8,7 +8,7 @@ import type {
  * Primo NDE does not pass the add-on's JSON config through as typed values.
  * Scalars can arrive as strings ("false", "40"), and nested values can arrive
  * as stringified Java collections, e.g.
- *   "[{type=keyword, label=Google Scholar, baseUrl=https://...?q=}, {type=worldcat, ...}]"
+ *   "[{type=googleScholar, label=Google Scholar, baseUrl=https://...?q=}, {type=worldcat, ...}]"
  * This normalizes whatever Primo hands us into the typed config the component expects.
  */
 
@@ -17,20 +17,11 @@ export interface NormalizedExternalSearchMenuConfig {
   showButtonLabel?: boolean;
 }
 
-const TARGET_TYPES: readonly ExternalSearchTargetType[] = [
-  'ebsco',
-  'keyword',
-  'hathitrust',
-  'bibliocommons',
-  'primo',
-  'vufind',
-  'internetArchive',
-  'worldcat',
-];
+const TARGET_TYPES: readonly ExternalSearchTargetType[] = ['googleScholar', 'worldcat'];
 
 const STRING_KEYS = ['label', 'baseUrl', 'icon', 'iconPath', 'translationKey'] as const;
-const BOOLEAN_KEYS = ['hideOnNaturalLanguageSearch', 'fullTextOnly', 'publicDomainOnly'] as const;
-const NUMBER_KEYS = ['maxWords', 'maxUrlLength'] as const;
+const BOOLEAN_KEYS = ['hideOnNaturalLanguageSearch'] as const;
+const NUMBER_KEYS = ['maxWords'] as const;
 
 export function normalizeExternalSearchMenuConfig(
   raw: ExternalSearchMenuModuleParameters | Record<string, unknown> | null | undefined,
@@ -103,7 +94,7 @@ function parseJavaListOfMaps(val: string): Record<string, string>[] | undefined 
 }
 
 /**
- * "{type=keyword, baseUrl=https://x.org/s?q=}" -> {type: 'keyword', baseUrl: 'https://x.org/s?q='}
+ * "{type=worldcat, baseUrl=https://x.org/s?q=}" -> {type: 'worldcat', baseUrl: 'https://x.org/s?q='}
  * Entries are split only on a comma followed by "key=", and each entry on its first "=",
  * so URLs containing "=" or "," survive intact.
  */

@@ -22,9 +22,6 @@ export interface PrimoSearchState {
   /** False on browse searches or when there is no query; the menu should be hidden. */
   hasQuery: boolean;
   segments: QuerySegment[];
-  /** Raw `query` values from the URL, used to pass the search through to another Primo. */
-  rawQueries: string[];
-  mode: string;
   isNaturalLanguageSearch: boolean;
 }
 
@@ -43,8 +40,6 @@ export function readPrimoSearch(search: string = window.location.search): PrimoS
   const state: PrimoSearchState = {
     hasQuery: false,
     segments: [],
-    rawQueries,
-    mode: params.get('mode') || 'simple',
     isNaturalLanguageSearch:
       params.get('isNLS') === 'true' || params.get('isRAsearch') === 'true',
   };

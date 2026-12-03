@@ -38,16 +38,12 @@ const DEFAULT_NEW_TAB = '(Opens in a new tab)';
 
 /** Used when the institution's config doesn't supply a `targets` list. */
 const DEFAULT_TARGETS: ExternalSearchTarget[] = [
-  { type: 'keyword', label: 'Google Scholar', baseUrl: 'https://scholar.google.com/scholar?q=' },
-  { type: 'hathitrust', label: 'HathiTrust' },
-  { type: 'internetArchive', label: 'Internet Archive' },
+  { type: 'googleScholar', label: 'Google Scholar' },
   { type: 'worldcat', label: 'WorldCat' },
 ];
 
-const DEFAULT_ICONS: Partial<Record<ExternalSearchTargetType, string>> = {
-  ebsco: 'ebscohost',
-  hathitrust: 'hathitrust',
-  internetArchive: 'internetarchive',
+const DEFAULT_ICONS: Record<ExternalSearchTargetType, string> = {
+  googleScholar: 'gscholar',
   worldcat: 'worldcat',
 };
 
@@ -102,8 +98,7 @@ export class OrcaExternalSearchMenuComponent implements OnInit {
     }
     const links: ExternalSearchLink[] = [];
     for (const target of this.targets) {
-      const hideOnNls = target.hideOnNaturalLanguageSearch ?? target.type === 'hathitrust';
-      if (search.isNaturalLanguageSearch && hideOnNls) {
+      if (search.isNaturalLanguageSearch && target.hideOnNaturalLanguageSearch) {
         continue;
       }
       const url = buildTargetUrl(target, search);
@@ -145,9 +140,6 @@ export class OrcaExternalSearchMenuComponent implements OnInit {
       return target.iconPath;
     }
     const name = target.icon ?? DEFAULT_ICONS[target.type];
-    if (!name && target.baseUrl?.includes('scholar.google.')) {
-      return ICONS['gscholar'];
-    }
-    return (name && ICONS[name]) || FALLBACK_ICON_PATH;
+    return ICONS[name] || FALLBACK_ICON_PATH;
   }
 }

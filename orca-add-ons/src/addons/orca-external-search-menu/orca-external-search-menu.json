@@ -2,20 +2,9 @@
   "showButtonLabel": false,
   "targets": [
     {
-      "type": "keyword",
+      "type": "googleScholar",
       "label": "Google Scholar",
-      "baseUrl": "https://scholar.google.com/scholar?q=",
-      "icon": "gscholar"
-    },
-    {
-      "type": "hathitrust",
-      "label": "HathiTrust",
-      "fullTextOnly": true
-    },
-    {
-      "type": "internetArchive",
-      "label": "Internet Archive",
-      "publicDomainOnly": true
+      "baseUrl": "https://scholar.google.com/scholar?q="
     },
     {
       "type": "worldcat",
